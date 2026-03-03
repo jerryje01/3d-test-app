@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { OrbitControls, Html } from '@react-three/drei'
 
 function LowPolyHuman({ position = [0, 0, 0] }) {
   const leftLegRef = useRef()
@@ -58,6 +58,24 @@ function LowPolyHuman({ position = [0, 0, 0] }) {
         <cylinderGeometry args={[0.06, 0.06, 0.5, 6]} />
         <meshStandardMaterial color="#2d2d2d" />
       </mesh>
+      {/* Speech bubble */}
+      <Html position={[0, 2.1, 0]} center distanceFactor={8}>
+        <div
+          style={{
+            background: '#fff',
+            color: '#333',
+            padding: '8px 12px',
+            borderRadius: '12px',
+            fontSize: '14px',
+            fontWeight: 500,
+            whiteSpace: 'nowrap',
+            boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+            border: '1px solid #eee',
+          }}
+        >
+          Good morning
+        </div>
+      </Html>
     </group>
   )
 }
